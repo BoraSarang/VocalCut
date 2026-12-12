@@ -11,7 +11,10 @@ import Foundation
 enum WaveformCache {
     /// Bars per envelope. Both the trim sheet and the preview use the same count
     /// so a given file always gets the same silhouette.
-    static let bucketCount = 96
+    ///
+    /// `nonisolated` so it can serve as a default argument, which the compiler
+    /// evaluates outside the main actor.
+    nonisolated static let bucketCount = 96
 
     private static var cache: [String: [CGFloat]] = [:]
     private static var running: [String: Task<[CGFloat]?, Never>] = [:]

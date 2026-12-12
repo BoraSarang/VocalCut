@@ -43,7 +43,7 @@ final class AppModel {
     var settings: AppSettingsData {
         didSet {
             guard settings != oldValue else { return }
-            persist()
+            SettingsStore.save(settings)
             if settings.language != oldValue.language {
                 L10n.shared.language = settings.language
             }
@@ -76,23 +76,8 @@ final class AppModel {
     private var pendingError: String?
     private var pendingCancelled = false
 
-    private let defaultsKey = "vocalcut.settings.v2"
-    private let legacyDefaultsKey = "vocalcut.settings.v1"
-
     init() {
-        if let data = UserDefaults.standard.data(forKey: defaultsKey),
-           let decoded = try? JSONDecoder().decode(AppSettingsData.self, from: data) {
-            settings = decoded
-        } else if let data = UserDefaults.standard.data(forKey: legacyDefaultsKey),
-                  var migrated = try? JSONDecoder().decode(AppSettingsData.self, from: data) {
-            // v0.2.0 makes instrumental output opt-in. Keep the user's other
-            // choices but apply the new default once during migration.
-            migrated.saveInstrumental = false
-            settings = migrated
-            persist()
-        } else {
-            settings = .default
-        }
+        settings = SettingsStore.load()
         L10n.shared.language = settings.language
         locateEngine()
     }
@@ -502,12 +487,5 @@ final class AppModel {
             mapped[stem] = URL(fileURLWithPath: value)
         }
         return mapped
-    }
-
-    // MARK: Persistence
-
-    private func persist() {
-        guard let data = try? JSONEncoder().encode(settings) else { return }
-        UserDefaults.standard.set(data, forKey: defaultsKey)
     }
 }
