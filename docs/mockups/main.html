@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VocalCut — UI Mockup v0.2</title>
+<style>
+  :root{
+    --ink:#201d18;
+    --ink-2:#6f685e;
+    --ink-3:#a39b90;
+    --paper:#efece5;
+    --window:#fbfaf7;
+    --card:#ffffff;
+    --line:#e7e2d9;
+    --line-strong:#d8d1c6;
+    --accent:#d64a20;
+    --accent-ink:#a83614;
+    --accent-soft:#fbeae3;
+    --green:#2e7d4f;
+    --green-soft:#e8f4ec;
+    --shadow:0 34px 90px rgba(46,36,24,.24), 0 2px 10px rgba(46,36,24,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 620px at 14% -12%, #fff8ec 0%, rgba(255,248,236,0) 58%),
+      radial-gradient(900px 520px at 96% 108%, #e7efe8 0%, rgba(231,239,232,0) 62%),
+      var(--paper);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:18px; min-height:100vh; padding:34px 20px 28px;
+  }
+  button{font:inherit; color:inherit; cursor:pointer; border:0; background:none}
+  input[type=range]{accent-color:var(--ink-2)}
+
+  /* ---------- window ---------- */
+  .window{
+    width:min(1000px, 96vw);
+    background:var(--window);
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    position:relative;
+  }
+  .titlebar{
+    height:52px; display:flex; align-items:center; gap:14px;
+    padding:0 16px 0 18px;
+    background:linear-gradient(#fdfcfa, #f7f5f1);
+    border-bottom:1px solid var(--line);
+  }
+  .lights{display:flex; gap:8px}
+  .light{width:12px; height:12px; border-radius:50%; box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12)}
+  .light.r{background:#ff5f57}.light.y{background:#febc2e}.light.g{background:#28c840}
+  .app-title{font-size:13px; font-weight:650; letter-spacing:-.01em}
+  .titlebar-spacer{flex:1}
+  .icon-btn{
+    width:30px; height:30px; border-radius:8px; display:grid; place-items:center;
+    color:var(--ink-2); transition:background .15s, color .15s;
+  }
+  .icon-btn:hover{background:#efebe4; color:var(--ink)}
+  .icon-btn svg{width:16px; height:16px}
+
+  .body{position:relative; min-height:640px; padding:24px 28px 22px}
+
+  /* ---------- hero ---------- */
+  .hero{display:flex; align-items:flex-start; justify-content:space-between; gap:24px}
+  .eyebrow{
+    margin:0 0 8px; font-size:10px; font-weight:750; letter-spacing:.16em;
+    color:var(--accent); text-transform:uppercase;
+  }
+  h1{
+    margin:0; font-size:30px; line-height:1.12; letter-spacing:-.032em; font-weight:700;
+  }
+  h1 em{font-family:"New York", Georgia, "Times New Roman", serif; font-style:italic; font-weight:600; color:var(--accent)}
+  .sub{margin:8px 0 0; font-size:12.5px; color:var(--ink-2)}
+  .engine-chip{
+    flex:none; display:flex; align-items:center; gap:7px; margin-top:3px;
+    padding:6px 10px; border:1px solid var(--line); border-radius:999px;
+    background:#fff; font-size:11px; font-weight:600; color:var(--ink-2);
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px rgba(46,125,79,.10)}
+  .dot.amber{background:#c98a1b; box-shadow:0 0 0 3px rgba(201,138,27,.12)}
+
+  /* ---------- job setup ---------- */
+  .setup{
+    margin-top:18px; display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+    padding:11px 14px; background:var(--card); border:1px solid var(--line); border-radius:14px;
+    box-shadow:0 1px 2px rgba(46,36,24,.03);
+  }
+  .opt{display:flex; align-items:center; gap:9px}
+  .opt-label{font-size:9.5px; font-weight:750; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3)}
+  .opt-spacer{flex:1}
+  .setup-right{display:flex; align-items:center; gap:10px}
+  .out-summary{font-size:10.5px; line-height:1.45; color:var(--ink-2); text-align:right}
+  .out-summary b{font-weight:650; color:var(--ink)}
+  .chips{display:flex; gap:5px; flex-wrap:wrap}
+  .chip{
+    height:24px; padding:0 9px; border-radius:999px; border:1px solid var(--line-strong);
+    background:#fff; font-size:11px; font-weight:600; color:var(--ink-3);
+    display:inline-flex; align-items:center; gap:6px;
+    transition:background .15s, border-color .15s, color .15s;
+  }
+  .chip::before{content:""; width:5px; height:5px; border-radius:50%; background:currentColor; opacity:.45}
+  .chip:hover{border-color:#bdb5a8; color:var(--ink-2)}
+  .chip.on{background:var(--accent-soft); border-color:#efc3b2; color:var(--accent-ink)}
+  .chip.on::before{opacity:1}
+
+  /* ---------- drop ---------- */
+  .drop{
+    margin-top:14px; height:128px; border:1.5px dashed var(--line-strong); border-radius:16px;
+    background:linear-gradient(#fff, #fcfbf8);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+    transition:border-color .18s, background .18s, transform .18s;
+  }
+  .drop:hover{border-color:var(--accent); background:#fffdf8}
+  .wave{display:flex; align-items:center; gap:3px; height:30px; margin-bottom:1px}
+  .wave i{width:3px; border-radius:2px; background:#cdc6ba; display:block}
+  .drop-title{margin:0; font-size:14.5px; font-weight:650; letter-spacing:-.01em}
+  .drop-actions{display:flex; align-items:center; gap:10px; margin-top:1px}
+  .drop-or{font-size:11.5px; color:var(--ink-3)}
+  .formats{margin:5px 0 0; font-size:9.5px; letter-spacing:.1em; color:var(--ink-3); text-transform:uppercase}
+  .btn{
+    height:28px; padding:0 12px; border-radius:7.5px; font-size:12px; font-weight:600;
+    display:inline-flex; align-items:center; gap:6px; transition:background .15s, border-color .15s, transform .06s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--ink); color:#fff}
+  .btn.primary:hover{background:#000}
+  .btn.ghost{background:#fff; border:1px solid var(--line-strong); color:var(--ink)}
+  .btn.ghost:hover{border-color:#bdb5a8; background:#fdfcf9}
+  .btn.tiny{height:24px; padding:0 9px; font-size:11px; border-radius:6.5px}
+  .btn svg{width:12px; height:12px}
+  .link{font-size:11.5px; font-weight:600; color:var(--accent-ink)}
+  .link:hover{text-decoration:underline}
+
+  /* ---------- queue ---------- */
+  .queue{margin-top:18px}
+  .queue-head{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:9px; padding:0 2px}
+  .queue-head h2{margin:0; font-size:14px; font-weight:700; letter-spacing:-.01em; display:inline}
+  .queue-meta{margin-left:9px; font-size:11.5px; color:var(--ink-3)}
+  .rows{background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 1px 2px rgba(46,36,24,.03)}
+  .row{
+    display:grid; grid-template-columns:38px minmax(0,1fr) 216px 132px;
+    align-items:center; gap:14px; padding:12px 16px;
+  }
+  .row + .row{border-top:1px solid var(--line)}
+  .badge{
+    width:38px; height:38px; border-radius:10px; background:#f5f2ec; border:1px solid var(--line);
+    display:grid; place-items:center; font-size:8.5px; font-weight:800; letter-spacing:.04em; color:var(--ink-2);
+  }
+  .badge.mp3{background:var(--accent-soft); border-color:#f3d3c7; color:var(--accent-ink)}
+  .badge.done{background:var(--green-soft); border-color:#cfe7d8; color:var(--green)}
+  .meta{min-width:0}
+  .name{font-size:13.5px; font-weight:600; letter-spacing:-.006em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .detail{margin-top:3px; font-size:11px; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .bar{height:5px; border-radius:3px; background:#f0ece4; overflow:hidden}
+  .bar i{display:block; height:100%; border-radius:3px; background:var(--accent)}
+  .progress-meta{display:flex; justify-content:space-between; gap:8px; margin-top:6px; font-size:10.5px; color:var(--ink-2)}
+  .progress-meta .pct{font-variant-numeric:tabular-nums; color:var(--accent-ink); font-weight:650}
+  .status{display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; color:var(--ink-3)}
+  .status.ok{color:var(--green)}
+  .status svg{width:14px; height:14px}
+  .actions{display:flex; justify-content:flex-end; align-items:center; gap:5px}
+  .round{
+    width:26px; height:26px; border-radius:50%; display:grid; place-items:center; color:var(--ink-3);
+    transition:background .15s, color .15s;
+  }
+  .round:hover{background:#f2eee7; color:var(--ink)}
+  .round svg{width:12px; height:12px}
+  .stem-tags{display:flex; gap:4px; margin-top:6px; flex-wrap:wrap}
+  .stem-tag{font-size:9px; font-weight:700; letter-spacing:.02em; padding:2px 6px; border-radius:4px; background:#f5f2ec; border:1px solid var(--line); color:var(--ink-3)}
+  .stem-tag.v{background:var(--accent-soft); border-color:#f3d3c7; color:var(--accent-ink)}
+
+  /* ---------- done view ---------- */
+  .summary{
+    margin-top:20px; display:flex; align-items:center; gap:16px;
+    padding:16px 20px; border:1px solid #cfe7d8; border-radius:16px;
+    background:linear-gradient(#fbfefc, #f3faf6);
+  }
+  .summary .check{
+    flex:none; width:44px; height:44px; border-radius:50%; background:var(--green); color:#fff;
+    display:grid; place-items:center;
+  }
+  .summary .check svg{width:22px; height:22px}
+  .summary h2{margin:0; font-size:17px; letter-spacing:-.02em}
+  .summary p{margin:4px 0 0; font-size:11.5px; color:var(--ink-2)}
+  .summary .spacer{flex:1}
+  .done-total{margin-left:auto; text-align:right; font-size:11px; color:var(--ink-3)}
+  .done-total b{display:block; font-size:19px; color:var(--ink); letter-spacing:-.02em}
+  /* ---------- preview / A-B ---------- */
+  .preview-head{display:flex; align-items:center; gap:12px; margin-bottom:14px}
+  .back-btn{
+    width:32px; height:32px; border-radius:8px; border:1px solid var(--line); background:#fff;
+    display:grid; place-items:center; color:var(--ink-2); flex:none;
+  }
+  .back-btn:hover{background:#f7f4ee; color:var(--ink)}
+  .back-btn svg{width:15px; height:15px}
+  .preview-title{min-width:0; flex:1}
+  .preview-title h1{font-size:19px; letter-spacing:-.024em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .preview-title .sub{margin-top:3px; font-size:11px}
+  .preview-head .engine-chip{margin-top:0}
+
+  .compare{background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 1px 2px rgba(46,36,24,.03)}
+  .compare-head{display:flex; align-items:center; gap:12px; padding:10px 14px; border-bottom:1px solid var(--line); background:#fdfcfa}
+  .compare-head .label{font-size:9.5px; font-weight:750; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3)}
+  .ab-btn{
+    margin-left:auto; height:26px; padding:0 10px; border-radius:999px;
+    border:1px solid var(--line-strong); background:#fff; font-size:10.5px; font-weight:700;
+    display:inline-flex; align-items:center; gap:6px; color:var(--ink-2);
+  }
+  .ab-btn .ab-dot{width:6px; height:6px; border-radius:50%; background:var(--accent)}
+  .ab-btn.on{background:var(--ink); border-color:var(--ink); color:#fff}
+  .ab-btn.on .ab-dot{background:#fff}
+  .ab-hint{font-size:10px; color:var(--ink-3); font-variant-numeric:tabular-nums}
+
+  .wave-wrap{padding:16px 16px 0; background:linear-gradient(#fff, #fdfcf9)}
+  .wave-big{--wave:var(--ink); height:112px; display:flex; align-items:center; gap:2px; cursor:crosshair}
+  .wave-big i{flex:1; min-width:1px; border-radius:2px; background:#ded7cb; transition:background .2s}
+  .wave-big i.on{background:var(--wave); opacity:.92}
+  .wave-big[data-src="vocals"]{--wave:var(--accent)}
+  .wave-big[data-src="instrumental"]{--wave:var(--green)}
+  .time-row{display:flex; justify-content:space-between; padding:6px 16px 0; font-size:10px; color:var(--ink-3); font-variant-numeric:tabular-nums}
+
+  .transport{display:flex; align-items:center; gap:12px; padding:10px 14px 14px}
+  .play-btn{
+    width:38px; height:38px; border-radius:50%; background:var(--ink); color:#fff; flex:none;
+    display:grid; place-items:center; transition:background .15s, transform .06s;
+  }
+  .play-btn:hover{background:#000}
+  .play-btn:active{transform:scale(.97)}
+  .play-btn svg{width:15px; height:15px}
+  .play-btn .icon-pause{display:none}
+  .play-btn.playing .icon-play{display:none}
+  .play-btn.playing .icon-pause{display:block}
+  .skip{width:28px; height:28px; border-radius:50%; display:grid; place-items:center; color:var(--ink-3)}
+  .skip:hover{background:#f2eee7; color:var(--ink)}
+  .skip svg{width:13px; height:13px}
+  .tcode{font-size:11px; font-variant-numeric:tabular-nums; color:var(--ink-2); white-space:nowrap}
+  .tcode b{font-weight:650; color:var(--ink)}
+  .vol{display:flex; align-items:center; gap:8px; margin-left:auto}
+  .vol svg{width:14px; height:14px; color:var(--ink-3)}
+  .track{width:100px; height:4px; border-radius:3px; background:#eee9e1; position:relative; flex:none}
+  .track i{position:absolute; inset:0 auto 0 0; width:64%; border-radius:3px; background:var(--ink-2)}
+  .track b{
+    position:absolute; left:64%; top:50%; width:10px; height:10px; border-radius:50%;
+    background:#fff; border:1px solid var(--line-strong); transform:translate(-50%,-50%);
+    box-shadow:0 1px 3px rgba(0,0,0,.18);
+  }
+
+  .mix{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+  .mix-head{display:flex; align-items:baseline; justify-content:space-between; padding:11px 16px; border-bottom:1px solid var(--line)}
+  .mix-head h2{margin:0; font-size:12.5px; letter-spacing:-.01em; display:inline}
+  .mix-head .note-inline{margin-left:8px; font-size:10.5px; color:var(--ink-3)}
+  .mix-row{display:grid; grid-template-columns:118px 66px minmax(0,1fr) 58px 78px; align-items:center; gap:14px; padding:9px 16px}
+  .mix-row + .mix-row{border-top:1px solid var(--line)}
+  .stem-name{display:flex; align-items:center; gap:7px; font-size:12px; font-weight:650}
+  .stem-dot{width:7px; height:7px; border-radius:2px; background:var(--ink-3); flex:none}
+  .stem-dot.v{background:var(--accent)}
+  .stem-dot.d{background:var(--green)}
+  .stem-dot.b{background:#3b6aa0}
+  .stem-dot.o{background:#c98a1b}
+  .ms{display:flex; gap:3px}
+  .ms button{
+    width:25px; height:21px; border-radius:5px; border:1px solid var(--line); background:#fff;
+    font-size:9px; font-weight:800; color:var(--ink-3); display:grid; place-items:center;
+  }
+  .ms button:hover{border-color:#bdb5a8; color:var(--ink-2)}
+  .ms button.on{background:var(--ink); border-color:var(--ink); color:#fff}
+  .mix-row .track{width:100%}
+  .level{font-size:10px; color:var(--ink-3); text-align:right; font-variant-numeric:tabular-nums}
+  .size{font-size:10px; color:var(--ink-3); text-align:right; font-variant-numeric:tabular-nums}
+  .mix-row.muted{opacity:.4}
+  .preview-foot{display:flex; align-items:center; justify-content:flex-end; gap:8px; margin-top:14px}
+  .preview-foot .hint{margin-right:auto; font-size:10.5px; color:var(--ink-3)}
+  /* ---------- settings ---------- */
+  .sheet-layer{
+    display:none; position:absolute; inset:0; z-index:20;
+    background:rgba(34,28,21,.25);
+    -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+    align-items:flex-start; justify-content:center; padding:26px 20px;
+    overflow:auto;
+  }
+  .sheet{
+    width:min(600px, 100%); background:var(--card); border:1px solid var(--line); border-radius:16px;
+    box-shadow:0 24px 70px rgba(40,30,18,.28);
+    overflow:hidden;
+  }
+  .sheet-head{display:flex; align-items:center; justify-content:space-between; padding:15px 20px; border-bottom:1px solid var(--line)}
+  .sheet-head h2{margin:0; font-size:15px; letter-spacing:-.01em}
+  .sheet-body{padding:2px 20px 12px}
+  .group{padding-top:12px}
+  .group + .group{border-top:1px solid var(--line); margin-top:12px}
+  .group h3{margin:0 0 4px; font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); font-weight:750}
+  .field{display:flex; align-items:center; justify-content:space-between; gap:18px; padding:6px 0; min-height:34px}
+  .field > label{font-size:12.5px; font-weight:600}
+  .field .desc{font-size:10.5px; color:var(--ink-3); margin-top:2px; line-height:1.35}
+  .field-pair{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+  .path-row{display:flex; align-items:center; gap:8px}
+  code{
+    font-family:"SF Mono", ui-monospace, Menlo, monospace; font-size:11px;
+    background:#f5f2ec; border:1px solid var(--line); border-radius:6px; padding:4px 8px; color:var(--ink-2);
+  }
+  .seg-control{display:inline-flex; background:#f2eee7; border-radius:8px; padding:2px; gap:2px}
+  .seg-control button{height:24px; padding:0 10px; border-radius:6px; font-size:11px; font-weight:600; color:var(--ink-2); white-space:nowrap}
+  .seg-control button:hover{color:var(--ink)}
+  .seg-control button.on{background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(40,30,18,.14)}
+  .switch{width:34px; height:20px; border-radius:999px; background:#d9d3c8; position:relative; flex:none; transition:background .15s}
+  .switch.on{background:var(--accent)}
+  .switch i{position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); transition:left .15s}
+  .switch.on i{left:16px}
+  .fake-select{
+    height:28px; min-width:180px; display:inline-flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:0 9px 0 10px; border:1px solid var(--line-strong); border-radius:7px; background:#fff; font-size:11.5px;
+  }
+  .fake-select svg{width:10px; height:10px; color:var(--ink-3)}
+  .note{margin:6px 0 0; font-size:10.5px; color:var(--ink-3); line-height:1.5}
+  .sheet-foot{display:flex; justify-content:flex-end; gap:8px; padding:12px 20px; background:#faf8f4; border-top:1px solid var(--line)}
+  .adv{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:4px;
+    padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fcfbf8;
+    font-size:10.5px; color:var(--ink-2);
+  }
+  .adv svg{width:11px; height:11px; color:var(--ink-3); flex:none}
+
+  /* ---------- status bar ---------- */
+  .statusbar{
+    height:42px; display:flex; align-items:center; gap:10px; padding:0 16px 0 20px;
+    border-top:1px solid var(--line); background:#f7f5f0; font-size:11px; color:var(--ink-2);
+  }
+  .statusbar .dot{width:6px; height:6px}
+  .status-sep{color:var(--line-strong)}
+  .status-preset{font-weight:600; color:var(--ink)}
+  .status-path{margin-left:auto; color:var(--ink-3)}
+  .status-path code{background:none; border:0; padding:0; font-size:10.5px; color:var(--ink-2)}
+
+  /* ---------- state toggles ---------- */
+  #stage[data-view="queue"] .view-done,
+  #stage[data-view="queue"] .view-preview,
+  #stage[data-view="done"] .view-queue,
+  #stage[data-view="done"] .view-preview,
+  #stage[data-view="preview"] .view-queue,
+  #stage[data-view="preview"] .view-done{display:none}
+  #stage[data-view="settings"] .sheet-layer{display:flex}
+
+  .mockbar{display:flex; align-items:center; gap:10px; font-size:11px; color:#8a8175}
+  .mockbar .seg{display:inline-flex; background:rgba(255,255,255,.75); border:1px solid var(--line); border-radius:9px; padding:3px; gap:2px; box-shadow:0 2px 8px rgba(46,36,24,.05)}
+  .mockbar .seg button{height:26px; padding:0 12px; border-radius:6px; font-size:11px; font-weight:600; color:var(--ink-2)}
+  .mockbar .seg button.active{background:var(--ink); color:#fff}
+  .mock-hint{opacity:.75}
+
+  @media (max-width: 900px){
+    .row{grid-template-columns:38px minmax(0,1fr) 84px; gap:12px}
+    .progress,.status,.row .actions .btn{display:none}
+    h1{font-size:26px}
+    .hero{flex-direction:column; gap:10px}
+    .setup{gap:12px}
+    .out-summary{display:none}
+    .mix-row{grid-template-columns:96px 66px minmax(0,1fr); gap:10px}
+    .mix-row .level,.mix-row .size{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="window">
+  <div class="titlebar">
+    <div class="lights" aria-hidden="true">
+      <i class="light r"></i><i class="light y"></i><i class="light g"></i>
+    </div>
+    <div class="app-title">VocalCut</div>
+    <div class="titlebar-spacer"></div>
+    <button class="icon-btn" title="Open output folder" aria-label="Open output folder">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.6l1.8 2h7.6A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="body" id="stage" data-view="queue">
+    <!-- ================= QUEUE ================= -->
+    <div class="view view-queue">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Local stem separation</p>
+          <h1>Keep the voice. <em>Drop the music.</em></h1>
+          <p class="sub">Four stems in one pass. Demucs runs on this Mac — nothing leaves the machine.</p>
+        </div>
+        <div class="engine-chip"><span class="dot"></span>htdemucs · ready</div>
+      </header>
+
+      <section class="setup" aria-label="Job options">
+        <div class="opt">
+          <span class="opt-label">Preset</span>
+          <div class="seg-control" data-preset-group>
+            <button>Fast</button>
+            <button class="on">Standard</button>
+            <button>High</button>
+          </div>
+        </div>
+        <div class="opt">
+          <span class="opt-label">Stems</span>
+          <div class="chips">
+            <button class="chip on" data-toggle>Vocals</button>
+            <button class="chip" data-toggle>Drums</button>
+            <button class="chip" data-toggle>Bass</button>
+            <button class="chip" data-toggle>Other</button>
+          </div>
+        </div>
+        <div class="opt-spacer"></div>
+        <div class="setup-right">
+          <div class="out-summary"><b>WAV 16-bit</b> · 44.1 kHz<br>instrumental saved alongside</div>
+          <button class="btn ghost tiny" data-open-settings>Output…</button>
+        </div>
+      </section>
+
+      <section class="drop" aria-label="Drop audio files">
+        <div class="wave" aria-hidden="true">
+          <i style="height:8px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:12px"></i>
+          <i style="height:28px"></i><i style="height:18px"></i><i style="height:25px"></i><i style="height:10px"></i>
+          <i style="height:20px"></i><i style="height:30px"></i><i style="height:23px"></i><i style="height:13px"></i>
+          <i style="height:26px"></i><i style="height:17px"></i><i style="height:29px"></i><i style="height:12px"></i>
+          <i style="height:21px"></i><i style="height:15px"></i><i style="height:24px"></i><i style="height:9px"></i>
+          <i style="height:18px"></i><i style="height:27px"></i><i style="height:13px"></i><i style="height:22px"></i>
+          <i style="height:10px"></i><i style="height:16px"></i><i style="height:7px"></i>
+        </div>
+        <p class="drop-title">Drop audio here</p>
+        <div class="drop-actions">
+          <button class="btn ghost tiny">Choose Files…</button>
+          <span class="drop-or">or drag from Finder</span>
+        </div>
+        <p class="formats">MP3 · WAV · M4A · AAC · FLAC · AIFF</p>
+      </section>
+
+      <section class="queue">
+        <div class="queue-head">
+          <div><h2>Queue</h2><span class="queue-meta">1 processing · 2 waiting</span></div>
+          <button class="link">Clear completed</button>
+        </div>
+        <div class="rows">
+
+          <div class="row">
+            <div class="badge mp3">MP3</div>
+            <div class="meta">
+              <div class="name">여3 - 저게 대체 뭐야?.mp3</div>
+              <div class="detail">3:24 · 44.1 kHz · stereo · 4 stems</div>
+            </div>
+            <div class="progress">
+              <div class="bar"><i style="width:62%"></i></div>
+              <div class="progress-meta"><span>Separating stems — <span class="pct">62%</span></span><span>0:48 left</span></div>
+            </div>
+            <div class="actions">
+              <button class="round" title="Cancel" aria-label="Cancel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="badge done">WAV</div>
+            <div class="meta">
+              <div class="name">멘사가 초등 덧셈에 '진땀' #shorts - YTN.wav</div>
+              <div class="detail">4 stems · WAV 16-bit · 1:02</div>
+            </div>
+            <div class="status ok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              Done
+            </div>
+            <div class="actions">
+              <button class="btn ghost tiny" data-goto="preview">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                Preview
+              </button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="badge">WAV</div>
+            <div class="meta">
+              <div class="name">남2 - 길거리에서 몸싸움 하는 양홍원.wav</div>
+              <div class="detail">Queued · 1:37 · preset Standard</div>
+            </div>
+            <div class="status">Waiting</div>
+            <div class="actions">
+              <button class="round" title="Remove" aria-label="Remove">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= DONE ================= -->
+    <div class="view view-done">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Session complete</p>
+          <h1>Voice, separated. <em>Cleanly.</em></h1>
+          <p class="sub">Every stem stayed on this Mac. Preview before you keep it.</p>
+        </div>
+        <div class="engine-chip"><span class="dot"></span>Standard · htdemucs</div>
+      </header>
+
+      <div class="summary">
+        <div class="check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div>
+          <h2>3 files separated</h2>
+          <p>2m 14s · 4-stem pass · 11 files written</p>
+        </div>
+        <div class="done-total"><b>3</b>of 3</div>
+        <div class="actions">
+          <button class="btn ghost">Open output folder</button>
+        </div>
+      </div>
+
+      <section class="queue">
+        <div class="queue-head">
+          <div><h2>Results</h2><span class="queue-meta">~/Music/VocalCut/2026-12-12</span></div>
+          <button class="link">Clear queue</button>
+        </div>
+        <div class="rows">
+          <div class="row">
+            <div class="badge done">WAV</div>
+            <div class="meta">
+              <div class="name">여3 - 저게 대체 뭐야?</div>
+              <div class="detail">48.2 MB total · 44.1 kHz · 24-bit masters</div>
+              <div class="stem-tags">
+                <span class="stem-tag v">vocals</span><span class="stem-tag">instrumental</span>
+                <span class="stem-tag">drums</span><span class="stem-tag">bass</span><span class="stem-tag">other</span>
+              </div>
+            </div>
+            <div class="status ok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              Done
+            </div>
+            <div class="actions">
+              <button class="btn ghost tiny" data-goto="preview">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                Preview
+              </button>
+              <button class="round" title="Reveal in Finder" aria-label="Reveal in Finder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.6l1.8 2h7.6A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="badge done">WAV</div>
+            <div class="meta">
+              <div class="name">멘사가 초등 덧셈에 '진땀' #shorts - YTN</div>
+              <div class="detail">12.4 MB total · 44.1 kHz · 16-bit</div>
+              <div class="stem-tags"><span class="stem-tag v">vocals</span><span class="stem-tag">instrumental</span></div>
+            </div>
+            <div class="status ok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              Done
+            </div>
+            <div class="actions">
+              <button class="btn ghost tiny" data-goto="preview">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                Preview
+              </button>
+              <button class="round" title="Reveal in Finder" aria-label="Reveal in Finder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.6l1.8 2h7.6A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="badge done">WAV</div>
+            <div class="meta">
+              <div class="name">남2 - 길거리에서 몸싸움 하는 양홍원</div>
+              <div class="detail">17.1 MB total · 44.1 kHz · 16-bit</div>
+              <div class="stem-tags"><span class="stem-tag v">vocals</span><span class="stem-tag">instrumental</span></div>
+            </div>
+            <div class="status ok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              Done
+            </div>
+            <div class="actions">
+              <button class="btn ghost tiny" data-goto="preview">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                Preview
+              </button>
+              <button class="round" title="Reveal in Finder" aria-label="Reveal in Finder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.6l1.8 2h7.6A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= PREVIEW / A-B ================= -->
+    <div class="view view-preview">
+      <header class="preview-head">
+        <button class="back-btn" data-goto="done" aria-label="Back to results">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="preview-title">
+          <h1>여3 - 저게 대체 뭐야?.mp3</h1>
+          <p class="sub">3:24 · 44.1 kHz · Standard preset · 4 stems</p>
+        </div>
+        <div class="engine-chip"><span class="dot"></span>Preview · local</div>
+      </header>
+
+      <section class="compare" aria-label="Preview and compare">
+        <div class="compare-head">
+          <span class="label">Listen</span>
+          <div class="seg-control" data-src-group>
+            <button data-src-btn="original">Original</button>
+            <button data-src-btn="vocals" class="on">Vocals</button>
+            <button data-src-btn="instrumental">Instrumental</button>
+          </div>
+          <button class="ab-btn on" id="abBtn" title="Toggle A/B">
+            <span class="ab-dot"></span><span id="abState">B · Vocals</span>
+          </button>
+          <span class="ab-hint">⌥ hold</span>
+        </div>
+
+        <div class="wave-wrap">
+          <div class="wave-big" id="wave" data-src="vocals" aria-hidden="true"></div>
+          <div class="time-row"><span>1:24</span><span>3:24</span></div>
+        </div>
+
+        <div class="transport">
+          <button class="skip" title="Back 10 seconds" aria-label="Back 10 seconds">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17L4 12l7-5v10zM20 17l-7-5 7-5v10z"/></svg>
+          </button>
+          <button class="play-btn playing" id="playBtn" aria-label="Play or pause">
+            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <button class="skip" title="Forward 10 seconds" aria-label="Forward 10 seconds">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 17l7-5-7-5v10zM4 17l7-5-7-5v10z"/></svg>
+          </button>
+          <span class="tcode"><b>1:24</b> / 3:24</span>
+          <div class="vol">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.5a4 4 0 0 1 0 5"/></svg>
+            <div class="track"><i></i><b></b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mix">
+        <div class="mix-head">
+          <div><h2>Stem mix</h2><span class="note-inline">preview only — saved files are untouched</span></div>
+          <button class="link">Reset</button>
+        </div>
+
+        <div class="mix-row">
+          <div class="stem-name"><span class="stem-dot v"></span>Vocals</div>
+          <div class="ms"><button data-m title="Mute">M</button><button title="Solo">S</button></div>
+          <div class="track"><i style="width:74%"></i><b style="left:74%"></b></div>
+          <div class="level">−1.8 dB</div>
+          <div class="size">34.2 MB</div>
+        </div>
+
+        <div class="mix-row">
+          <div class="stem-name"><span class="stem-dot d"></span>Drums</div>
+          <div class="ms"><button data-m title="Mute">M</button><button title="Solo">S</button></div>
+          <div class="track"><i style="width:58%"></i><b style="left:58%"></b></div>
+          <div class="level">−6.0 dB</div>
+          <div class="size">28.0 MB</div>
+        </div>
+
+        <div class="mix-row">
+          <div class="stem-name"><span class="stem-dot b"></span>Bass</div>
+          <div class="ms"><button data-m title="Mute">M</button><button title="Solo">S</button></div>
+          <div class="track"><i style="width:52%"></i><b style="left:52%"></b></div>
+          <div class="level">−7.5 dB</div>
+          <div class="size">22.4 MB</div>
+        </div>
+
+        <div class="mix-row">
+          <div class="stem-name"><span class="stem-dot o"></span>Other</div>
+          <div class="ms"><button data-m title="Mute">M</button><button title="Solo">S</button></div>
+          <div class="track"><i style="width:46%"></i><b style="left:46%"></b></div>
+          <div class="level">−9.0 dB</div>
+          <div class="size">30.6 MB</div>
+        </div>
+      </section>
+
+      <div class="preview-foot">
+        <span class="hint">A/B crossfades in place — nothing is re-rendered.</span>
+        <button class="btn ghost">Re-run with High…</button>
+        <button class="btn primary">Save stems…</button>
+      </div>
+    </div>
+
+    <!-- ================= SETTINGS ================= -->
+    <div class="sheet-layer" data-settings-layer>
+      <div class="sheet" role="dialog" aria-label="Settings">
+        <div class="sheet-head">
+          <h2>Settings</h2>
+          <button class="icon-btn" data-close-settings aria-label="Close settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <div class="sheet-body">
+          <section class="group">
+            <h3>Output files</h3>
+
+            <div class="field">
+              <div>
+                <label>File format</label>
+                <div class="desc">Masters are never re-encoded — format conversion happens once, at write time.</div>
+              </div>
+              <div class="seg-control" data-format-group>
+                <button class="on">WAV</button>
+                <button>FLAC</button>
+                <button>ALAC</button>
+                <button>AAC</button>
+              </div>
+            </div>
+
+            <div class="field-pair">
+              <div class="field">
+                <label>WAV depth</label>
+                <div class="seg-control" data-depth-group>
+                  <button>16-bit</button>
+                  <button class="on">24-bit</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Sample rate</label>
+                <div class="fake-select">
+                  <span id="rateValue">44.1 kHz (source)</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div>
+                <label>Peak normalize stems</label>
+                <div class="desc">Brings each stem to −1 dBFS so vocals and instrumental match in level.</div>
+              </div>
+              <div class="switch on" data-switch><i></i></div>
+            </div>
+
+            <div class="field">
+              <div>
+                <label>Save instrumental</label>
+                <div class="desc">Writes vocals + instrumental in addition to the selected stems.</div>
+              </div>
+              <div class="switch on" data-switch><i></i></div>
+            </div>
+
+            <div class="field">
+              <label>Name pattern</label>
+              <div class="fake-select">
+                <span>{track} — {stem}</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Output folder</label>
+              <div class="path-row">
+                <code>~/Music/VocalCut</code>
+                <button class="btn ghost tiny">Change…</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="group">
+            <h3>Separation</h3>
+
+            <div class="field">
+              <div>
+                <label>Preset mapping</label>
+                <div class="desc">Fast = 1 shift · Standard = 2 shifts · High = 4 shifts, overlap 0.5. Higher shifts trade time for cleanliness.</div>
+              </div>
+              <div class="fake-select">
+                <span>Show details</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </div>
+            </div>
+
+            <div class="field">
+              <div>
+                <label>Keep 16-bit working copies</label>
+                <div class="desc">Lets you re-render to another format without running Demucs again.</div>
+              </div>
+              <div class="switch on" data-switch><i></i></div>
+            </div>
+
+            <div class="adv">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+              <span>Advanced: shifts, overlap, segment length, clip mode</span>
+            </div>
+          </section>
+
+          <section class="group">
+            <h3>Preview</h3>
+
+            <div class="field">
+              <div>
+                <label>A/B compare</label>
+                <div class="desc">Hold ⌥ to hear the other side. Switch stays live while the playhead moves.</div>
+              </div>
+              <div class="switch on" data-switch><i></i></div>
+            </div>
+
+            <div class="field">
+              <label>Preview loudness match</label>
+              <div class="seg-control">
+                <button>Off</button>
+                <button class="on">Per stem</button>
+                <button>Full mix</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="group">
+            <h3>App</h3>
+
+            <div class="field">
+              <label>Language</label>
+              <div class="seg-control">
+                <button class="on">English</button>
+                <button>한국어</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div>
+                <label>Quit when queue finishes</label>
+                <div class="desc">Off by default so the results stay in front of you.</div>
+              </div>
+              <div class="switch" data-switch><i></i></div>
+            </div>
+
+            <p class="note">Model htdemucs 4.1.0 · 80.1 MB · bundled. Nothing is uploaded; separation runs entirely on this Mac.</p>
+          </section>
+        </div>
+
+        <div class="sheet-foot">
+          <button class="btn ghost" data-close-settings>Cancel</button>
+          <button class="btn primary" data-close-settings>Save</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="statusbar">
+    <span class="dot"></span>
+    <span>htdemucs 4.1.0 · <span class="status-preset">Standard preset</span></span>
+    <span class="status-sep">|</span>
+    <span>4 stems</span>
+    <span class="status-sep">|</span>
+    <span>WAV 24-bit · 44.1 kHz · normalized</span>
+    <span class="status-path">Output <code>~/Music/VocalCut</code></span>
+  </div>
+</div>
+
+<div class="mockbar">
+  <div class="seg">
+    <button data-view-btn="queue" class="active">Queue</button>
+    <button data-view-btn="done">Done</button>
+    <button data-view-btn="preview">Preview</button>
+    <button data-view-btn="settings">Settings</button>
+  </div>
+  <span class="mock-hint">v0.2 — 4-stem · preview · presets · output</span>
+</div>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var notes = { original: 'A · Original', vocals: 'B · Vocals', instrumental: 'B · Instrumental' };
+
+  function setView(v) {
+    stage.dataset.view = v;
+    document.querySelectorAll('[data-view-btn]').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.viewBtn === v);
+    });
+  }
+
+  document.querySelectorAll('[data-view-btn]').forEach(function (b) {
+    b.addEventListener('click', function () { setView(b.dataset.viewBtn); });
+  });
+
+  document.querySelectorAll('[data-goto]').forEach(function (b) {
+    b.addEventListener('click', function () { setView(b.dataset.goto); });
+  });
+
+  document.querySelectorAll('[data-open-settings]').forEach(function (b) {
+    b.addEventListener('click', function () { setView('settings'); });
+  });
+
+  document.querySelectorAll('[data-close-settings]').forEach(function (b) {
+    b.addEventListener('click', function () { setView('done'); });
+  });
+
+  document.querySelectorAll('[data-settings-layer]').forEach(function (layer) {
+    layer.addEventListener('click', function (e) {
+      if (e.target === layer) setView('done');
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && stage.dataset.view === 'settings') setView('done');
+  });
+
+  // toggle switches
+  document.querySelectorAll('[data-switch]').forEach(function (s) {
+    s.addEventListener('click', function () { s.classList.toggle('on'); });
+  });
+
+  // segmented controls: exclusive selection within a group
+  document.querySelectorAll('.seg-control').forEach(function (group) {
+    group.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        group.querySelectorAll('button').forEach(function (o) { o.classList.remove('on'); });
+        b.classList.add('on');
+      });
+    });
+  });
+
+  // stem chips: multi-select, keep at least one
+  document.querySelectorAll('.chip[data-toggle]').forEach(function (c) {
+    c.addEventListener('click', function () {
+      c.classList.toggle('on');
+      if (!document.querySelector('.chip[data-toggle].on')) c.classList.add('on');
+    });
+  });
+
+  // mute / solo in the mix
+  document.querySelectorAll('.ms button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var row = b.closest('.mix-row');
+      b.classList.toggle('on');
+      var mute = row.querySelector('.ms button:nth-child(1)').classList.contains('on');
+      row.classList.toggle('muted', mute && b === row.querySelector('.ms button:nth-child(1)'));
+    });
+  });
+
+  // waveform
+  var wave = document.getElementById('wave');
+  if (wave) {
+    var bars = 120, html = '';
+    for (var i = 0; i < bars; i++) {
+      var t = i / bars;
+      var env = Math.sin(Math.PI * Math.min(1, t * 1.6)) * (0.55 + 0.45 * Math.sin(i * 0.7));
+      var h = 8 + Math.abs(env) * 92 + Math.random() * 10;
+      html += '<i class="' + (i < 46 ? 'on' : '') + '" style="height:' + h.toFixed(1) + '%"></i>';
+    }
+    wave.innerHTML = html;
+  }
+
+  // source switch on the preview
+  var srcGroup = document.querySelector('[data-src-group]');
+  if (srcGroup) {
+    srcGroup.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var src = b.dataset.srcBtn;
+        if (wave) wave.dataset.src = src;
+        var ab = document.getElementById('abBtn');
+        var label = document.getElementById('abState');
+        if (ab && label) {
+          label.textContent = notes[src] || src;
+          ab.classList.toggle('on', src !== 'original');
+        }
+      });
+    });
+  }
+
+  // A/B toggle
+  var abBtn = document.getElementById('abBtn');
+  if (abBtn) {
+    abBtn.addEventListener('click', function () { abBtn.classList.toggle('on'); });
+  }
+
+  // play/pause
+  var playBtn = document.getElementById('playBtn');
+  if (playBtn) {
+    playBtn.addEventListener('click', function () { playBtn.classList.toggle('playing'); });
+  }
+})();
+</script>
+</body>
+</html>
+

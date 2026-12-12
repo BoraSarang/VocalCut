@@ -1,0 +1,170 @@
+/* VocalCut — 한국어 */
+
+"app.name" = "VocalCut";
+
+/* 타이틀바 */
+"titlebar.openOutput" = "출력 폴더 열기";
+"titlebar.settings" = "설정";
+
+/* 큐 */
+"queue.eyebrow" = "로컬 스템 분리";
+"queue.title.lead" = "목소리는 남기고";
+"queue.title.em" = "음악은 빼고.";
+"queue.sub" = "한 번에 네 개의 스템. Demucs가 이 맥 안에서만 돌아갑니다 — 어디에도 업로드하지 않습니다.";
+"queue.engineChip" = "htdemucs · 준비됨";
+"setup.preset" = "프리셋";
+"setup.stems" = "스템";
+"setup.outputSummary" = "%@ %lld비트 · %@";
+"setup.outputAAC" = "AAC 256 kbps · %@";
+"setup.outputSummary.eyebrow" = "출력";
+"setup.instrumentalAlong" = "반주(inst.) 함께 저장";
+"setup.noInstrumental" = "선택한 스템만";
+"setup.outputButton" = "출력…";
+"drop.title" = "오디오를 여기에 놓으세요";
+"drop.choose" = "파일 선택…";
+"drop.hint" = "또는 Finder에서 끌어다 놓기";
+"drop.formats" = "MP3 · WAV · M4A · AAC · FLAC · AIFF";
+"queue.head" = "대기열";
+"queue.clear" = "완료 항목 지우기";
+"queue.start" = "변환 시작";
+"queue.start.help" = "대기 중인 파일을 자르거나 설정을 확인한 뒤 시작하세요";
+"queue.empty.title" = "아직 대기 중인 파일이 없습니다";
+"queue.empty.sub" = "위에 파일을 놓으면 하나씩 처리합니다. 전부 이 맥 안에서.";
+"job.progress" = "스템 분리 중 — %@";
+"job.eta" = "%@ 남음";
+"job.done" = "완료";
+"job.waiting" = "대기";
+"job.cancelling" = "취소 중…";
+"job.failed" = "실패";
+"job.cancelled" = "취소됨";
+"job.queuedDetail" = "대기 · %@ · %@ 프리셋";
+"job.trimmed" = "구간 %@";
+"job.doneDetail" = "%lld개 스템 · %@ %lld비트 · %@";
+"job.cancelDetail" = "파일을 쓰기 전에 중단했습니다";
+"job.errorDetail" = "저장된 파일 없음 — %@";
+"action.cancel" = "취소";
+"action.remove" = "제거";
+"action.preview" = "미리듣기";
+"action.trim" = "자르기";
+"action.startOver" = "새로 시작";
+
+/* 자르기 */
+"trim.title" = "구간 자르기";
+"trim.sub" = "원본을 들어 보고 남길 구간을 고르세요. 변환은 이 구간만 합니다.";
+"trim.preview" = "구간 듣기";
+"trim.hint" = "손잡이를 끌어 시작·끝을 조절";
+"trim.start" = "시작";
+"trim.end" = "끝";
+"trim.length" = "길이";
+"trim.reset" = "전체 구간";
+"trim.apply" = "이 구간으로 변환";
+
+/* 완료 */
+"done.eyebrow" = "작업 완료";
+"done.title.lead" = "목소리만";
+"done.title.em" = "깔끔하게.";
+"done.sub" = "모든 스템은 이 맥에만 남았습니다. 저장 전에 들어 보세요.";
+"done.summary" = "%lld개 파일 분리 완료";
+"done.meta" = "%@ · %@ 패스 · %lld개 파일 기록";
+"done.totalOf" = "/ %lld";
+"done.results" = "결과";
+"done.openFolder" = "출력 폴더 열기";
+"done.none" = "기록된 파일이 없습니다.";
+
+/* 미리듣기 */
+"preview.back" = "결과로 돌아가기";
+"preview.listen" = "듣기";
+"preview.original" = "원곡";
+"preview.vocals" = "보컬";
+"preview.instrumental" = "반주";
+"preview.meta" = "%@ · %@ · %@ 프리셋 · %lld개 스템";
+"preview.chip" = "미리듣기 · 로컬";
+"preview.play" = "재생";
+"preview.pause" = "일시정지";
+"preview.ab" = "A/B";
+"preview.abNote" = "A · 원곡 / B · %@";
+"preview.mix" = "믹스";
+"preview.mixHint" = "미리듣기 전용 — 저장된 파일은 그대로입니다";
+"preview.reset" = "초기화";
+"preview.mute" = "음소거";
+"preview.solo" = "솔로";
+"preview.mixName" = "믹스";
+"preview.noAudio" = "이 결과는 미리들을 수 없습니다.";
+"preview.sideA" = "A · 원곡";
+"preview.sideB" = "B · %@";
+"preview.footHint" = "A/B 전환은 재생 위치를 유지합니다.";
+
+/* 설정 */
+"settings.title" = "설정";
+"settings.sub" = "모든 처리는 이 맥 안에서.";
+"settings.outputFiles" = "출력 파일";
+"settings.format" = "파일 형식";
+"settings.format.desc" = "마스터를 다시 인코딩하지 않습니다 — 형식 변환은 기록 시 한 번만.";
+"settings.depth" = "비트 뎁스";
+"settings.depthUnavailable" = "AAC는 256 kbps 고정입니다.";
+"settings.rate" = "샘플레이트";
+"settings.rate.desc" = "Source는 원본 레이트를 유지합니다. 분리 자체는 항상 44.1 kHz.";
+"settings.normalize" = "피크 노멀라이즈";
+"settings.normalize.desc" = "작은 스템을 클리핑 없이 최대 음량까지 올립니다.";
+"settings.folder" = "출력 폴더";
+"settings.folder.desc" = "파일은 이 위치에 원본 이름으로 바로 저장됩니다.";
+"settings.choose" = "선택…";
+"settings.instrumental" = "반주(inst.) 함께 저장";
+"settings.instrumental.desc" = "선택한 스템 옆에 보컬 없는 믹스를 추가합니다.";
+"settings.behavior" = "동작";
+"settings.language" = "언어";
+"settings.quit" = "대기열이 끝나면 종료";
+"settings.quit.desc" = "기본은 꺼짐 — 결과를 눈으로 확인할 수 있도록.";
+"settings.modelNote" = "모델 htdemucs 4.1.0 · 80.1 MB · 앱에 동봉. 업로드 없음; 분리는 전부 이 맥에서.";
+"settings.save" = "저장";
+"settings.cancel" = "취소";
+
+/* 상태바 */
+"status.preset" = "%@ 프리셋";
+"status.stems" = "%lld개 스템";
+"status.output" = "%@ %lld비트 · %@ · %@";
+"status.normalized" = "노멀라이즈";
+"status.raw" = "원음";
+"status.language" = "%@";
+"status.engineMissing" = "엔진 없음";
+"status.ready" = "준비됨";
+"status.working" = "작업 중";
+
+/* 오류 */
+"error.engineMissing.title" = "분리 엔진을 찾지 못했습니다";
+"error.engineMissing.body" = "앱 옆의 engine/run.py와 engine/.venv가 필요합니다. docs/plans/PLAN_v0.1.md 참고.";
+"error.modelMissing" = "모델 폴더가 없습니다: %@";
+"error.noFiles.title" = "오디오 파일이 없습니다";
+"error.noFiles.body" = "MP3, WAV, M4A, AAC, FLAC, AIFF를 지원합니다.";
+"error.duplicate" = "이미 대기열에 있습니다: %@";
+"error.duplicate.title" = "이미 대기열에 있음";
+"error.engineExited" = "엔진이 코드 %lld로 종료됐습니다.";
+"error.generic" = "분리에 실패했습니다.";
+
+/* 오디오 */
+"audio.mono" = "모노";
+"audio.stereo" = "스테레오";
+"audio.channels" = "%lld채널";
+
+/* 프리셋 */
+"preset.fast" = "빠르게";
+"preset.standard" = "표준";
+"preset.high" = "고품질";
+
+/* 스템 */
+"stem.vocals" = "보컬";
+"stem.drums" = "드럼";
+"stem.bass" = "베이스";
+"stem.other" = "기타";
+"stem.instrumental" = "반주";
+
+/* 샘플레이트 */
+"rate.source" = "원본";
+"rate.44100" = "44.1 kHz";
+"rate.48000" = "48 kHz";
+"rate.96000" = "96 kHz";
+
+/* 언어 */
+"language.system" = "시스템";
+"language.en" = "English";
+"language.ko" = "한국어";

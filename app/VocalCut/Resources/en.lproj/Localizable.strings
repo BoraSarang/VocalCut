@@ -1,0 +1,170 @@
+/* VocalCut — English (base) */
+
+"app.name" = "VocalCut";
+
+/* Title bar */
+"titlebar.openOutput" = "Open output folder";
+"titlebar.settings" = "Settings";
+
+/* Queue */
+"queue.eyebrow" = "Local stem separation";
+"queue.title.lead" = "Keep the voice.";
+"queue.title.em" = "Drop the music.";
+"queue.sub" = "Four stems in one pass. Demucs runs on this Mac — nothing leaves the machine.";
+"queue.engineChip" = "htdemucs · ready";
+"setup.preset" = "Preset";
+"setup.stems" = "Stems";
+"setup.outputSummary" = "%@ %lld-bit · %@";
+"setup.outputAAC" = "AAC 256 kbps · %@";
+"setup.outputSummary.eyebrow" = "Output";
+"setup.instrumentalAlong" = "instrumental saved alongside";
+"setup.noInstrumental" = "selected stems only";
+"setup.outputButton" = "Output…";
+"drop.title" = "Drop audio here";
+"drop.choose" = "Choose Files…";
+"drop.hint" = "or drag from Finder";
+"drop.formats" = "MP3 · WAV · M4A · AAC · FLAC · AIFF";
+"queue.head" = "Queue";
+"queue.clear" = "Clear completed";
+"queue.start" = "Start processing";
+"queue.start.help" = "Trim the queued files or review settings, then start";
+"queue.empty.title" = "Nothing queued yet";
+"queue.empty.sub" = "Drop a few files above — they run one at a time, entirely on this Mac.";
+"job.progress" = "Separating stems — %@";
+"job.eta" = "%@ left";
+"job.done" = "Done";
+"job.waiting" = "Waiting";
+"job.cancelling" = "Cancelling…";
+"job.failed" = "Failed";
+"job.cancelled" = "Cancelled";
+"job.queuedDetail" = "Queued · %@ · preset %@";
+"job.trimmed" = "slice %@";
+"job.doneDetail" = "%lld stems · %@ %lld-bit · %@";
+"job.cancelDetail" = "Stopped before writing files";
+"job.errorDetail" = "Nothing written — %@";
+"action.cancel" = "Cancel";
+"action.remove" = "Remove";
+"action.preview" = "Preview";
+"action.trim" = "Trim";
+"action.startOver" = "Start over";
+
+/* Trim */
+"trim.title" = "Trim clip";
+"trim.sub" = "Listen to the source, then keep only the part you need.";
+"trim.preview" = "Hear slice";
+"trim.hint" = "Drag the handles to set start and end";
+"trim.start" = "Start";
+"trim.end" = "End";
+"trim.length" = "Length";
+"trim.reset" = "Whole track";
+"trim.apply" = "Use this slice";
+
+/* Done */
+"done.eyebrow" = "Session complete";
+"done.title.lead" = "Voice, separated.";
+"done.title.em" = "Cleanly.";
+"done.sub" = "Every stem stayed on this Mac. Preview before you keep it.";
+"done.summary" = "%lld files separated";
+"done.meta" = "%@ · %@ pass · %lld files written";
+"done.totalOf" = "of %lld";
+"done.results" = "Results";
+"done.openFolder" = "Open output folder";
+"done.none" = "Nothing was written.";
+
+/* Preview */
+"preview.back" = "Back to results";
+"preview.listen" = "Listen";
+"preview.original" = "Original";
+"preview.vocals" = "Vocals";
+"preview.instrumental" = "Instrumental";
+"preview.meta" = "%@ · %@ · %@ preset · %lld stems";
+"preview.chip" = "Preview · local";
+"preview.play" = "Play";
+"preview.pause" = "Pause";
+"preview.ab" = "A/B";
+"preview.abNote" = "A · Original / B · %@";
+"preview.mix" = "Mix";
+"preview.mixHint" = "Preview only — saved files stay untouched";
+"preview.reset" = "Reset";
+"preview.mute" = "Mute";
+"preview.solo" = "Solo";
+"preview.mixName" = "Mix";
+"preview.noAudio" = "No preview available for this result.";
+"preview.sideA" = "A · Original";
+"preview.sideB" = "B · %@";
+"preview.footHint" = "A/B switches in place — the playhead never jumps.";
+
+/* Settings */
+"settings.title" = "Settings";
+"settings.sub" = "Everything stays on this Mac.";
+"settings.outputFiles" = "Output files";
+"settings.format" = "File format";
+"settings.format.desc" = "Masters are never re-encoded — format conversion happens once, at write time.";
+"settings.depth" = "Bit depth";
+"settings.depthUnavailable" = "AAC is fixed at 256 kbps.";
+"settings.rate" = "Sample rate";
+"settings.rate.desc" = "Source keeps the file's own rate. Separation always runs at 44.1 kHz.";
+"settings.normalize" = "Normalize peaks";
+"settings.normalize.desc" = "Lift quiet stems to full scale without clipping.";
+"settings.folder" = "Output folder";
+"settings.folder.desc" = "Files land here directly, named after the track.";
+"settings.choose" = "Choose…";
+"settings.instrumental" = "Save instrumental alongside";
+"settings.instrumental.desc" = "Adds a voice-free mix next to the selected stems.";
+"settings.behavior" = "Behavior";
+"settings.language" = "Language";
+"settings.quit" = "Quit when queue finishes";
+"settings.quit.desc" = "Off by default so the results stay in front of you.";
+"settings.modelNote" = "Model htdemucs 4.1.0 · 80.1 MB · bundled. Nothing is uploaded; separation runs entirely on this Mac.";
+"settings.save" = "Save";
+"settings.cancel" = "Cancel";
+
+/* Status bar */
+"status.preset" = "%@ preset";
+"status.stems" = "%lld stems";
+"status.output" = "%@ %lld-bit · %@ · %@";
+"status.normalized" = "normalized";
+"status.raw" = "unnormalized";
+"status.language" = "%@";
+"status.engineMissing" = "engine not found";
+"status.ready" = "ready";
+"status.working" = "working";
+
+/* Errors */
+"error.engineMissing.title" = "Separation engine not found";
+"error.engineMissing.body" = "Expected engine/run.py and engine/.venv next to the app. See docs/plans/PLAN_v0.1.md.";
+"error.modelMissing" = "Model folder not found at %@.";
+"error.noFiles.title" = "No audio in that drop";
+"error.noFiles.body" = "MP3, WAV, M4A, AAC, FLAC and AIFF are supported.";
+"error.duplicate.title" = "Already in the queue";
+"error.duplicate" = "Already in the queue: %@";
+"error.engineExited" = "Engine exited with code %lld.";
+"error.generic" = "Separation failed.";
+
+/* Audio */
+"audio.mono" = "mono";
+"audio.stereo" = "stereo";
+"audio.channels" = "%lld ch";
+
+/* Presets */
+"preset.fast" = "Fast";
+"preset.standard" = "Standard";
+"preset.high" = "High";
+
+/* Stems */
+"stem.vocals" = "Vocals";
+"stem.drums" = "Drums";
+"stem.bass" = "Bass";
+"stem.other" = "Other";
+"stem.instrumental" = "Instrumental";
+
+/* Sample rates */
+"rate.source" = "Source";
+"rate.44100" = "44.1 kHz";
+"rate.48000" = "48 kHz";
+"rate.96000" = "96 kHz";
+
+/* Languages */
+"language.system" = "System";
+"language.en" = "English";
+"language.ko" = "한국어";
