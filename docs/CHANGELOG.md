@@ -3,6 +3,9 @@
 ## Unreleased
 
 - 타이틀바 브랜드를 본문 여백(28pt)에 정렬 — 숨김 타이틀바에서 신호등 아래로 내려온 브랜드가 78pt 인셋 때문에 본문보다 안쪽에서 시작하던 문제 (#1)
+- 내부 구조 리팩터링(동작 변화 없음): 엔진 래퍼를 `EngineEvent`·`EngineLocator`·`EngineProcess`로, 미리듣기/자르기 플레이어를 `Audio/`로, 설정 저장을 `SettingsStore`로 분리
+- Debug 엔진 경로를 저장소 폴더명 하드코딩에서 소스 위치 기준으로 변경 — 저장소 이름이 바뀌어도 개발 빌드가 엔진을 찾음
+- 문서: `docs/ARCHITECTURE.md` 추가, 경쟁 앱 8종 조사와 기능 후보 Top 8 정리(`docs/research/COMPETITORS_2026-12.md`)
 
 ## v0.2.0 — 2026-12-12
 
