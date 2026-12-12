@@ -50,7 +50,7 @@ struct TitleBar: View {
             .help(L("titlebar.settings"))
             .accessibilityLabel(L("titlebar.settings"))
         }
-        .padding(.leading, 78)
+        .padding(.leading, Theme.bodySidePadding)
         .padding(.trailing, 16)
         .frame(height: Theme.titlebarHeight)
         .background(WindowDragView())
