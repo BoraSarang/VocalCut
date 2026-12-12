@@ -83,7 +83,9 @@ struct AppSettingsData: Codable, Equatable {
     var depth: Int = 16
     var rate: SampleRate = .source
     var normalize: Bool = true
-    var saveInstrumental: Bool = true
+    /// Instrumental output is opt-in. Most runs only need the vocal stem, and
+    /// writing both doubles disk use and separation bookkeeping.
+    var saveInstrumental: Bool = false
     var outputRoot: String = AppSettingsData.defaultOutputRoot.path
     var language: AppLanguage = .system
     var quitWhenQueueFinishes: Bool = false

@@ -28,7 +28,7 @@ VocalCut is a small native macOS app that splits an audio file into **vocals** a
 - **Trim before separating** — preview the original, set start/end on a real waveform, and process only that section.
 - **Three quality presets** — Fast / Standard / High mapped to Demucs `--shifts 1/2/4`.
 - **Preview mixer** — listen to vocals and instrumental together, with per-track gain, mute/solo, and an A/B crossfade against the original.
-- **Clean output names** — `Song (Vocals).wav` / `Song (Instrumental).wav`, saved flat in `~/Music/VocalCut`, never overwritten (collisions get ` (2)`).
+- **Clean output names** — `Song (Vocals).wav`, saved flat in `~/Music/VocalCut`, never overwritten (collisions get ` (2)`). Instrumental output is opt-in in Settings.
 - **Fully offline** — the 80 MB model ships inside the app and is staged to Application Support on first run.
 - **Native SwiftUI** — light "warm paper" design, Korean and English UI following the system language.
 
@@ -120,7 +120,7 @@ See [`docs/DEV_SETUP.md`](docs/DEV_SETUP.md) for moving the project to another M
 
 ## Limitations
 
-- Only two stems are exposed (vocals / instrumental); 4-stem output is not in the UI yet.
+- Vocals are written by default; the instrumental stem is opt-in (Settings → Output). 4-stem output is not in the UI yet.
 - Builds are ad-hoc signed until Developer ID signing and notarization land (M4). A downloaded build may need **right-click → Open** the first time.
 - The app is intentionally personal-use: no accounts, no telemetry, no cloud.
 
@@ -148,7 +148,7 @@ See [`docs/DEV_SETUP.md`](docs/DEV_SETUP.md) for moving the project to another M
 - 실제 파형에서 시작/끝을 정해 **그 구간만** 분리
 - Fast / Standard / High 프리셋 (`--shifts 1/2/4`)
 - 보컬·반주 동시 재생 미리듣기 — 트랙별 게인, M/S, 원곡과 A/B 크로스페이드
-- `원본 (보컬).wav` / `원본 (반주).wav`로 `~/Music/VocalCut`에 저장, 덮어쓰지 않음
+- `원본 (보컬).wav`로 `~/Music/VocalCut`에 저장, 덮어쓰지 않음 — 반주 저장은 설정에서 켜는 옵션
 - 한국어·영어 UI (시스템 언어를 따름), 라이트 모드 고정
 
 ### 요구 사항
